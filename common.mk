@@ -285,9 +285,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/lineage/compat \
-    hardware/qcom-caf/sm6375-6.1 \
     hardware/qcom-caf/sm6375-6.1/data-ipa-cfg-mgr \
-    hardware/qcom-caf/wlan/qcwcn \
+    hardware/qcom/wlan/qcwcn \
     hardware/motorola
 
 # Telephony
