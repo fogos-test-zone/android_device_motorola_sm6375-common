@@ -287,6 +287,7 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/lineage/compat \
     hardware/qcom-caf/sm6375-6.1/data-ipa-cfg-mgr \
     hardware/qcom/wlan/qcwcn \
+    hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib \
     hardware/motorola
 
 # Telephony
