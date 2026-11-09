@@ -175,6 +175,10 @@ $(call soong_config_set,lineage_health,charging_control_charging_path,/sys/modul
 SM6375_HW_VIDEO ?= false
 PRODUCT_VENDOR_PROPERTIES += ro.vendor.sm6375.hw_video=$(SM6375_HW_VIDEO)
 
+# Enable 64-bit mediaserver
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.mediaserver.64b.enable=true
+
 $(call soong_config_set_bool,stagefright,target_disable_thumbnail_block_model,true)
 
 # Legacy ION allocations of stock blobs, served by DMA-BUF heaps
