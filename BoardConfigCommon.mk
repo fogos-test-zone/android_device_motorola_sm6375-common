@@ -21,6 +21,7 @@ TARGET_CPU_VARIANT_RUNTIME := kryo300
 TARGET_NO_BOOTLOADER := true
 
 # Kernel
+TARGET_USES_KERNEL_PLATFORM := false
 BOARD_BOOT_HEADER_VERSION := 4
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_PAGESIZE := 4096
@@ -50,7 +51,7 @@ BOARD_KERNEL_CMDLINE := \
     console=ttyMSM0,115200n8 \
     ip6table_raw.raw_before_defrag=1 \
     iptable_raw.raw_before_defrag=1 \
-    androidboot.selinux=enforcing \
+    androidboot.selinux=permissive \
     log_buf_len=2M \
     pstore.compress=none
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PREBUILT_PATH)/modules.load.recovery))
