@@ -164,7 +164,7 @@ PRODUCT_COPY_FILES += \
 
 
 # Media
-SM6375_HW_VIDEO ?= false
+SM6375_HW_VIDEO ?= true
 PRODUCT_VENDOR_PROPERTIES += ro.vendor.sm6375.hw_video=$(SM6375_HW_VIDEO)
 
 # Enable 64-bit mediaserver
