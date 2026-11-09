@@ -373,6 +373,7 @@ PRODUCT_BOARD_PLATFORM := blair
 PRODUCT_USES_QCOM_HARDWARE := true
 USE_DEVICE_SPECIFIC_DATA_IPA_CFG_MGR := true
 $(call soong_config_set,qtidisplay,default,true)
+$(call soong_config_set,ufsbsg,ufsframework,bsg)
 
 # WLAN firmware paths
 PRODUCT_PACKAGES += \
