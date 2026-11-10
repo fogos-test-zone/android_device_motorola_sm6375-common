@@ -5,9 +5,6 @@
 
 # Partitions
 PRODUCT_PACKAGES += \
-    vendor_bt_firmware_mountpoint \
-    vendor_dsp_mountpoint \
-    vendor_firmware_mnt_mountpoint \
     vendor_fsg_mountpoint
 
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
@@ -289,6 +286,7 @@ PRODUCT_PACKAGES += \
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
+    device/qcom/common/vendor/telephony \
     hardware/lineage/compat \
     hardware/qcom-caf/sm6375-6.1/data-ipa-cfg-mgr \
     hardware/qcom/wlan/qcwcn \
