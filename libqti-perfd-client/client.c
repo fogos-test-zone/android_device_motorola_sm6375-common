@@ -22,17 +22,17 @@ int perf_hint_renew(int arg1, int arg2, const char* arg3, int arg4, int arg5, in
 }
 
 int perf_lock_acq(int handle, int duration, int list[], int numArgs) {
-    return handle ?: 233;
+    return handle > 0 ? handle : 233;
 }
 
 void perf_lock_cmd(int arg1) {}
 
 int perf_lock_rel(int handle) {
-    return handle ?: 233;
+    return handle > 0 ? handle : 233;
 }
 
 int perf_lock_use_profile(int handle, int profile) {
-    return handle ?: 233;
+    return handle > 0 ? handle : 233;
 }
 
 void perf_wait_get_prop(char* arg1, char* arg2) {}
