@@ -40,3 +40,8 @@ install_symlink {
     installed_location: "firmware/wlan/qca_cld/adrastea/wlan_mac.bin",
     symlink_target: "/mnt/vendor/persist/wlan_mac.bin",
 }
+sh_binary {
+    name: "init.mmi.hw.sh",
+    src: "rootdir/bin/init.mmi.hw.sh",
+    vendor: true,
+}
