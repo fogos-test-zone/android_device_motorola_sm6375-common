@@ -16,12 +16,10 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
 PRODUCT_PACKAGES += \
+    ApertureResCommon \
     FrameworksResCommon \
     FrameworksResProduct \
     FrameworksResTarget \
-    LineageApertureAppCommon \
-    LineageSdkOverlayCommon \
-    LineageSettingsProviderOverlayCommon \
     NcmTetheringOverlay \
     SettingsProviderResCommon \
     SettingsResCommon \
@@ -62,7 +60,7 @@ $(call soong_config_set,qtiaudio,feature_gki,true)
 PRODUCT_PACKAGES += \
     audio.primary.sm6375
 PRODUCT_VENDOR_PROPERTIES += ro.hardware.audio.primary=sm6375
-PRODUCT_SOONG_NAMESPACES += hardware/qcom-caf/fogos-legacy-audio
+PRODUCT_SOONG_NAMESPACES += vendor/qcom/opensource/audio-hal/primary-hal
 
 PRODUCT_PACKAGES += \
     android.hardware.audio@7.1-impl \
@@ -107,10 +105,6 @@ PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.4-impl \
     android.hardware.camera.provider@2.4-service_64
 
-# Device ID attestation
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.software.device_id_attestation.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.device_id_attestation.xml
-
 # Display
 PRODUCT_PACKAGES += \
     android.hardware.graphics.mapper@4.0-impl-qti-display \
@@ -124,18 +118,12 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
 
-# Fastbootd (vendor/lineage adds this; vendor/halcyon does not)
+# Fastbootd
 PRODUCT_PACKAGES += \
     fastbootd
 
-# GPS
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml
-
 # Health
-PRODUCT_PACKAGES += \
-    android.hardware.health-service.qti \
-    android.hardware.health-service.qti_recovery
+$(call inherit-product, vendor/qcom/opensource/healthd-ext/health-vendor-product.mk)
 
 # Init
 PRODUCT_PACKAGES += \
@@ -158,16 +146,13 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/recovery/root/init.recovery.qcom.rc:recovery/root/init.recovery.qcom.rc
 
 # IPACM
-PRODUCT_PACKAGES += \
-    ipacm \
-    IPACM_cfg.xml \
-    IPACM_Filter_cfg.xml
+$(call inherit-product, vendor/qcom/opensource/data-ipa-cfg-mgr/ipacm_vendor_product.mk)
 
 # IPC router config
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sec_config:$(TARGET_COPY_OUT_VENDOR)/etc/sec_config
 
-# Lineage Health
+# Charging Control
 PRODUCT_PACKAGES += \
     vendor.lineage.health-service.default
 
@@ -196,7 +181,7 @@ PRODUCT_PACKAGES += \
 
 # Display
 PRODUCT_COPY_FILES += \
-    hardware/qcom-caf/sm6375-6.1/display/config/snapdragon_color_libs_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/snapdragon_color_libs_config.xml
+    hardware/qcom/display/config/snapdragon_color_libs_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/snapdragon_color_libs_config.xml
 
 # NFC (Samsung sec_nfc). Device trees mask it on SKUs without a controller.
 PRODUCT_PACKAGES += \
@@ -271,6 +256,8 @@ PRODUCT_PACKAGES += \
     android.hardware.hardware_keystore.km41.xml
 
 # Power
+TARGET_PROVIDES_POWERHAL := true
+
 PRODUCT_PACKAGES += \
     android.hardware.power-service.pixel-libperfmgr \
     libqti-perfd-client
@@ -302,44 +289,21 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     device/qcom/common/vendor/telephony \
     hardware/lineage/compat \
-    hardware/qcom-caf/sm6375-6.1/data-ipa-cfg-mgr \
+    vendor/qcom/opensource/data-ipa-cfg-mgr \
     hardware/qcom/wlan/qcwcn \
     hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib \
     hardware/motorola
 
 # Telephony
 PRODUCT_PACKAGES += \
-    extphonelib \
-    extphonelib-product \
-    extphonelib.xml \
-    extphonelib_product.xml \
     MotoNrEnabler \
-    ims-ext-common \
-    ims_ext_common.xml \
-    qti-telephony-hidl-wrapper \
-    qti-telephony-hidl-wrapper-prd \
-    qti_telephony_hidl_wrapper.xml \
-    qti_telephony_hidl_wrapper_prd.xml \
-    qti-telephony-utils \
-    qti-telephony-utils-prd \
-    qti_telephony_utils.xml \
-    qti_telephony_utils_prd.xml \
-    telephony-ext
-
-PRODUCT_PACKAGES += \
     qcrilNrDb_vendor
-
 
 # Thermal
 PRODUCT_PACKAGES += \
     android.hardware.thermal-service.qti
 
 # Update engine
-PRODUCT_PACKAGES += \
-    update_engine \
-    update_engine_sideload \
-    update_verifier
-
 PRODUCT_PACKAGES_DEBUG += \
     update_engine_client
 
@@ -349,16 +313,9 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_SOONG_NAMESPACES += vendor/qcom/opensource/usb/etc
 
-# Vendor service manager
-PRODUCT_PACKAGES += \
-    vndservicemanager
-
 # Vibrator
-PRODUCT_PACKAGES += \
-    vendor.qti.hardware.vibrator.service
-
-PRODUCT_COPY_FILES += \
-    vendor/qcom/opensource/vibrator/excluded-input-devices.xml:$(TARGET_COPY_OUT_VENDOR)/etc/excluded-input-devices.xml
+TARGET_COMMON_QTI_COMPONENTS := vibrator
+TARGET_PROVIDES_QTI_PERF_BLOBS := true
 
 # WiFi
 PRODUCT_PACKAGES += \
@@ -402,7 +359,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += CarrierConfigOverlaySm6375
 
 # Prebuilt kernel
-TARGET_USES_KERNEL_PLATFORM := false
 PRODUCT_COPY_FILES += \
     device/motorola/fogos-kernel/6.1/Image:kernel
 

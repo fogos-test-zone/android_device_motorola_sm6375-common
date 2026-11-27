@@ -61,8 +61,6 @@ BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
 # Platform
 BOARD_USES_QCOM_HARDWARE := true
 TARGET_BOARD_PLATFORM := blair
-OVERRIDE_QCOM_HARDWARE_VARIANT := sm6375-6.1
-QCOM_SOONG_NAMESPACE := hardware/qcom-caf/sm6375-6.1
 
 # A/B
 AB_OTA_UPDATER := true
@@ -113,8 +111,6 @@ endif
 BOARD_USES_METADATA_PARTITION := true
 
 # Partitions
--include vendor/lineage/config/BoardConfigReservedSize.mk
--include vendor/halcyon/config/BoardConfigReservedSize.mk
 BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
 BOARD_DTBOIMG_PARTITION_SIZE := 25165824
 BOARD_VENDOR_BOOTIMAGE_PARTITION_SIZE := 100663296
@@ -135,9 +131,6 @@ TARGET_COPY_OUT_SYSTEM := system
 TARGET_COPY_OUT_SYSTEM_EXT := system_ext
 TARGET_COPY_OUT_VENDOR := vendor
 TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
-
-# Power
-TARGET_POWERHAL_MODE_EXT := $(COMMON_PATH)/power/power-mode.cpp
 
 # Properties
 TARGET_ODM_PROP += $(COMMON_PATH)/odm.prop
@@ -160,36 +153,21 @@ TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/rootdir/etc/fstab.qcom
 ENABLE_VENDOR_RIL_SERVICE := true
 
 # SELinux
-include device/qcom/sepolicy_vndr/SEPolicy.mk
 include hardware/motorola/sepolicy/qti/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
 
 # Verified Boot
 BOARD_AVB_ENABLE := true
-
-ifneq ($(wildcard vendor/lineage-priv/keys/avb_vbmeta.pem),)
-AVB_CUSTOM_ALGORITHM := SHA256_RSA4096
-AVB_CUSTOM_KEY_PATH := vendor/lineage-priv/keys/avb_vbmeta.pem
-AVB_CUSTOM_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
-AVB_CUSTOM_VBMETA_SYSTEM_KEY_PATH := vendor/lineage-priv/keys/avb_vbmeta_system.pem
-endif
-
-ifneq (,$(AVB_CUSTOM_KEY_PATH))
-BOARD_AVB_ALGORITHM := $(AVB_CUSTOM_ALGORITHM)
-BOARD_AVB_KEY_PATH := $(AVB_CUSTOM_KEY_PATH)
-else
-AVB_CUSTOM_ALGORITHM := SHA256_RSA2048
-AVB_CUSTOM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
-endif
+BOARD_AVB_ALGORITHM := SHA256_RSA2048
+BOARD_AVB_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
+BOARD_AVB_VBMETA_SYSTEM := system system_ext product
+BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA2048
+BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
+BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
 
 ifneq ($(WITH_AVB),true)
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
 endif
-
-BOARD_AVB_VBMETA_SYSTEM := system system_ext product
-BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := $(or $(AVB_CUSTOM_VBMETA_SYSTEM_ALGORITHM),$(AVB_CUSTOM_ALGORITHM))
-BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := $(or $(AVB_CUSTOM_VBMETA_SYSTEM_KEY_PATH),$(AVB_CUSTOM_KEY_PATH))
-BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
 
 # WiFi
 BOARD_WLAN_DEVICE := qcwcn

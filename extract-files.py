@@ -20,9 +20,9 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
-    'hardware/qcom-caf/sm6375-6.1',
+    'hardware/qcom/display',
     'device/motorola/sm6375-common',
-    'hardware/qcom-caf/wlan',
+    'hardware/qcom/wlan',
     'hardware/motorola',
     'vendor/qcom/opensource/commonsys/display',
     'vendor/qcom/opensource/commonsys-intf/display',
