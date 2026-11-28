@@ -256,20 +256,10 @@ PRODUCT_PACKAGES += \
     android.hardware.hardware_keystore.km41.xml
 
 # Power
-TARGET_PROVIDES_POWERHAL := true
-
 PRODUCT_PACKAGES += \
-    android.hardware.power-service.pixel-libperfmgr \
     libqti-perfd-client
 PRODUCT_SOONG_NAMESPACES += \
-    hardware/google/interfaces \
-    hardware/google/pixel \
-    hardware/google/pixel/power-libperfmgr \
     $(LOCAL_PATH)/libqti-perfd-client
-
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
 
 # Properties
 PRODUCT_VENDOR_PROPERTY_BLACKLIST := \

@@ -9,10 +9,6 @@
 /vendor/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-goodixservice    u:object_r:hal_fingerprint_default_exec:s0
 /vendor/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-service-fpc    u:object_r:hal_fingerprint_default_exec:s0
 
-# Perfmgr
-/(vendor|system/vendor)/bin/hw/android\.hardware\.power-service\.pixel-libperfmgr    u:object_r:hal_power_default_exec:s0
-/data/vendor/powerhal(/.*)?                                        u:object_r:powerhal_vendor_data_file:s0
-
 # Network manager
 /(vendor|system/vendor)/bin/netmgrd    u:object_r:vendor_netmgrd_exec:s0
 /dev/socket/netmgr(/.*)?    u:object_r:vendor_netmgrd_socket:s0

@@ -10,7 +10,7 @@ debug.sf.earlyGl.app.duration=13666666
 debug.sf.earlyGl.sf.duration=16600000
 # HWUI only creates ADPF hint sessions when this is set (its built-in
 # default is false). Without it, apps got no per-frame boost from the
-# Pixel power HAL; only SurfaceFlinger and SystemUI held sessions.
+# Power HAL; only SurfaceFlinger and SystemUI held sessions.
 debug.hwui.use_hint_manager=true
 debug.sf.enable_adpf_cpu_hint=true
 debug.sf.enable_advanced_sf_phase_offset=1
