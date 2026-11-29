@@ -617,3 +617,8 @@ subsystem mem_buf_vm
 /dev/esfp0                0664   system     system
 /dev/focaltech_fp         0660   system     system
 /dev/fpsensor             0660   system     system
+
+# Touchscreen sysfs (modules may defer probe until display initializes)
+/sys/devices/virtual/touchscreen/primary  gesture      0660   system     system
+/sys/devices/virtual/touchscreen/primary  stowed       0660   system     system
+/sys/devices/virtual/touchscreen/primary  pocket_mode  0660   system     system
