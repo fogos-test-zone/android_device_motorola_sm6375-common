@@ -54,7 +54,10 @@ PRODUCT_COPY_FILES += \
 
 # Audio
 $(call soong_config_set,android_hardware_audio,run_64bit,true)
+$(call soong_config_set,qtiaudio,feature_gef_support,true)
 $(call soong_config_set,qtiaudio,feature_gki,true)
+$(call soong_config_set,qtiaudio,feature_hal_v7,true)
+$(call soong_config_set,qtiaudio,feature_instance_id,true)
 
 # Shared legacy APR/Q6 primary HAL for the stock ADSP.
 PRODUCT_PACKAGES += \
@@ -92,6 +95,10 @@ PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml \
     frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml
 
+# Dolby Atmos (software DAP for legacy APR/Q6 audio HAL)
+USE_HWDAP := false
+$(call inherit-product, hardware/dolby/dolby.mk)
+
 # Board API level
 BOARD_SHIPPING_API_LEVEL := 30
 
@@ -127,7 +134,11 @@ $(call inherit-product, vendor/qcom/opensource/healthd-ext/health-vendor-product
 
 # Init
 PRODUCT_PACKAGES += \
-    init.mmi.hw.sh
+    init.mmi.hw.sh \
+    init.sm6375.perf.sh
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/profiles/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom

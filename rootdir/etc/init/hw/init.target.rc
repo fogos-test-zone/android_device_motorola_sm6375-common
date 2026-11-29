@@ -75,6 +75,17 @@ on init
     chmod 0660 /sys/devices/platform/soc/${ro.boot.bootdevice:-4804000.ufshc}/auto_hibern8
     start logd
 
+    # Dedicated cpuset for SurfaceFlinger and RenderEngine created before init.rc
+    # starts core services in `on boot`, so compositing can use big cores (0-7).
+    mkdir /dev/cpuset/surfaceflinger 0775 system system
+    copy /dev/cpuset/cpus /dev/cpuset/surfaceflinger/cpus
+    copy /dev/cpuset/mems /dev/cpuset/surfaceflinger/mems
+    chown system system /dev/cpuset/surfaceflinger
+    chown system system /dev/cpuset/surfaceflinger/tasks
+    chown system system /dev/cpuset/surfaceflinger/cgroup.procs
+    chmod 0664 /dev/cpuset/surfaceflinger/tasks
+    chmod 0664 /dev/cpuset/surfaceflinger/cgroup.procs
+
 on early-fs
     start vold
 

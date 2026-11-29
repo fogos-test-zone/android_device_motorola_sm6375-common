@@ -27,6 +27,18 @@
 
 # Stock USB setup uses the Qualcomm init-shell policy.
 /vendor/bin/init\.mmi\.usb\.sh    u:object_r:vendor_qti_init_shell_exec:s0
+/vendor/bin/init\.sm6375\.perf\.sh    u:object_r:vendor_qti_init_shell_exec:s0
 /vendor/bin/init\.mmi\.hw\.sh    u:object_r:vendor_init_hw_exec:s0
 /vendor/bin/init\.mmi\.block_perm\.sh    u:object_r:vendor_init_block_perm_exec:s0
 /dev/block/platform/soc/4804000\.ufshc/by-name/(hob|dhob|clogo|cid|logs)    u:object_r:vendor_mmi_config_block_device:s0
+
+# GPU kernel binary cache and SP-HAL libraries loaded by camera/OpenCL clients
+/vendor/gpu/kbc(/.*)?                              u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libarcsoft_super_night_raw\.so    u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libidl\.so                        u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libmpbase\.so                     u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libqmi_cci\.so                    u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libqmi_common_so\.so              u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libqmi_encdec\.so                 u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libqmimotext\.so                  u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libqmiservices\.so                u:object_r:same_process_hal_file:s0

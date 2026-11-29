@@ -45,3 +45,9 @@ sh_binary {
     src: "rootdir/bin/init.mmi.hw.sh",
     vendor: true,
 }
+
+sh_binary {
+    name: "init.sm6375.perf.sh",
+    src: "rootdir/bin/init.sm6375.perf.sh",
+    vendor: true,
+}
