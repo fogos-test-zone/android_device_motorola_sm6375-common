@@ -39,7 +39,6 @@ remote_provisioning.hostname=remoteprovisioning.googleapis.com
 ril.subscription.types=RUIM
 ro.audio.monitorRotation=true
 ro.audio.monitorWindowRotation=true
-ro.lmk.kill_heaviest_task=true
 ro.lmk.psi_partial_stall_ms=50
 ro.lmk.relaxed_available_memory=true
 ro.lmk.swap_compression_ratio=2
