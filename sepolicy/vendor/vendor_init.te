@@ -3,3 +3,4 @@ set_prop(vendor_init, vendor_cnd_prop)
 allow vendor_init proc_dirty:file w_file_perms;
 allow vendor_init vendor_proc_swappiness:file w_file_perms;
 dontaudit vendor_init vendor_userdir_file:dir { write add_name };
+set_prop(vendor_init, vendor_laminar_ready_prop)

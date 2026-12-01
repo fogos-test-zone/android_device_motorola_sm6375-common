@@ -54,6 +54,9 @@ on property:vendor.post_boot.parsed=1
     # Apply PELT schedutil, RT uclamp, THP, IRQ, and VM tuning after init.kernel.post_boot-blair.sh.
     exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/init.sm6375.perf.sh
 
+on property:sys.boot_completed=1 && property:vendor.post_boot.parsed=1
+    setprop vendor.power.laminar.ready true
+
 on property:init.svc.vendor.power=stopped
     write /dev/cpuctl/top-app/cpu.uclamp.min 10
     write /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq 576000
