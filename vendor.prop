@@ -171,8 +171,9 @@ vendor.voice.path.for.pcm.voip=true
 
 # Audio (legacy APR/Q6 stack) and Bluetooth
 aaudio.hw_burst_min_usec=2000
-aaudio.mmap_exclusive_policy=2
-aaudio.mmap_policy=2
+# Use legacy AAudio streams while MMAP buffers can fault in the primary HAL.
+aaudio.mmap_exclusive_policy=1
+aaudio.mmap_policy=1
 audio.offload.video=false
 persist.bluetooth.a2dp_offload.cap=sbc-aac-aptx-aptxhd-ldac
 persist.bluetooth.a2dp_offload.disabled=true
