@@ -16,12 +16,21 @@ write_if_exists /proc/sys/kernel/sched_util_clamp_min_rt_default 256
 
 # Prefer WALT cpufreq governor when sched-walt.ko is loaded; fall back to fast PELT schedutil
 # (sedona 6.1 exposes rate_limit_us, not up_/down_rate_limit_us).
+# policy6/scaling_governor may boot as 0444, so ensure writable before switching.
 for policy in /sys/devices/system/cpu/cpufreq/policy0 /sys/devices/system/cpu/cpufreq/policy6; do
+    [ -e "$policy/scaling_governor" ] && chmod 0644 "$policy/scaling_governor" 2>/dev/null || true
     if [ -r "$policy/scaling_available_governors" ] && grep -qw walt "$policy/scaling_available_governors"; then
         write_if_exists "$policy/scaling_governor" walt
     else
         write_if_exists "$policy/scaling_governor" schedutil
         write_if_exists "$policy/schedutil/rate_limit_us" 500
+    fi
+    if [ -r "$policy/cpuinfo_min_freq" ] && [ -e "$policy/scaling_min_freq" ]; then
+        [ -w "$policy/scaling_min_freq" ] || chmod 0664 "$policy/scaling_min_freq" 2>/dev/null || true
+        min_freq="$(cat "$policy/cpuinfo_min_freq" 2>/dev/null)"
+        if [ -n "$min_freq" ]; then
+            write_if_exists "$policy/scaling_min_freq" "$min_freq"
+        fi
     fi
 done
 
