@@ -14,15 +14,15 @@ write_if_exists() {
 # Preserve a responsive RT uclamp floor after init.kernel.post_boot-blair.sh resets it to 0.
 write_if_exists /proc/sys/kernel/sched_util_clamp_min_rt_default 256
 
-# Instant schedutil scale-up and multi-frame big-cluster hold (20 ms covers 120 Hz frames).
-for policy in /sys/devices/system/cpu/cpufreq/policy0; do
-    write_if_exists "$policy/schedutil/up_rate_limit_us" 0
-    write_if_exists "$policy/schedutil/down_rate_limit_us" 10000
-done
-
-for policy in /sys/devices/system/cpu/cpufreq/policy6; do
-    write_if_exists "$policy/schedutil/up_rate_limit_us" 0
-    write_if_exists "$policy/schedutil/down_rate_limit_us" 20000
+# Prefer WALT cpufreq governor when sched-walt.ko is loaded; fall back to fast PELT schedutil
+# (sedona 6.1 exposes rate_limit_us, not up_/down_rate_limit_us).
+for policy in /sys/devices/system/cpu/cpufreq/policy0 /sys/devices/system/cpu/cpufreq/policy6; do
+    if [ -r "$policy/scaling_available_governors" ] && grep -qw walt "$policy/scaling_available_governors"; then
+        write_if_exists "$policy/scaling_governor" walt
+    else
+        write_if_exists "$policy/scaling_governor" schedutil
+        write_if_exists "$policy/schedutil/rate_limit_us" 500
+    fi
 done
 
 # Enable THP with non-blocking defrag to speed up large ART/heap allocations without stalls.
@@ -68,6 +68,7 @@ for ra in /sys/block/dm-*/queue/read_ahead_kb; do
 done
 for qdir in /sys/block/sd*/queue; do
     if [ -r "$qdir/../removable" ] && [ "$(cat "$qdir/../removable" 2>/dev/null)" = "0" ]; then
+        write_if_exists "$qdir/scheduler" none
         write_if_exists "$qdir/read_ahead_kb" 128
     fi
 done
