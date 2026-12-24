@@ -1,0 +1,4 @@
+recovery_only(`
+    # Allow recovery to read /sys/block/mmcblk1/device/type when mounting SD card
+    allow recovery sysfs:file r_file_perms;
+')
